@@ -46,3 +46,10 @@
         &inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN)
 
 #include "base.keymap"
+
+/* Keymap Editor (and DTS tooling) expect a literal root node in this file. */
+/ {
+    chosen {
+        zmk,physical-layout = &josefadamcik_sofle_layout;
+    };
+};
