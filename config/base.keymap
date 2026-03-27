@@ -41,10 +41,14 @@
   quick-tap-ms = <QUICK_TAP_MS>;
 };
 
-/* Homerow mods */
+/* Homerow mods (boards like Sofle can #undef and redefine before #include) */
 
-#define KEYS_L LT0 LT1 LT2 LT3 LT4 LM0 LM1 LM2 LM3 LM4 LB0 LB1 LB2 LB3 LB4
-#define KEYS_R RT0 RT1 RT2 RT3 RT4 RM0 RM1 RM2 RM3 RM4 RB0 RB1 RB2 RB3 RB4
+#ifndef KEYS_L
+  #define KEYS_L LT0 LT1 LT2 LT3 LT4 LM0 LM1 LM2 LM3 LM4 LB0 LB1 LB2 LB3 LB4
+#endif
+#ifndef KEYS_R
+  #define KEYS_R RT0 RT1 RT2 RT3 RT4 RM0 RM1 RM2 RM3 RM4 RB0 RB1 RB2 RB3 RB4
+#endif
 #ifndef LH2
   #define THUMBS LH1 LH0 RH0 RH1         // Thumbs on 34 keys.
 #else
@@ -129,17 +133,23 @@ ZMK_TAP_DANCE(num_dance, bindings = <&num_word NUM>, <&sl NUM>;
               tapping-term-ms = <200>;)
 
 // Smart-mouse, requires tri-state module.
+#ifndef SMART_MOUSE_IGNORE_POSITIONS
+  #define SMART_MOUSE_IGNORE_POSITIONS                                       \
+    <LT1 LT2 LH0 LH1 RT1 RT2 RT3 RM0 RM1 RM2 RM3 RM4 RB1 RB2 RB3 RH0 RH1>
+#endif
 ZMK_TRI_STATE(
     smart_mouse, bindings = <&tog MOUSE>, <&none>, <&tog MOUSE>;
-    ignored-key-positions =
-        <LT1 LT2 LH0 LH1 RT1 RT2 RT3 RM0 RM1 RM2 RM3 RM4 RB1 RB2 RB3 RH0 RH1>;
+    ignored-key-positions = SMART_MOUSE_IGNORE_POSITIONS;
     ignored-layers = <MOUSE NAV FN>;)
 
 /* Custom behaviors */
 
 // Alt+Tab swapper, requires tri-state module.
+#ifndef SWAPPER_IGNORE_POSITIONS
+  #define SWAPPER_IGNORE_POSITIONS <LT2 RT2 RM1 RM2 RM3>
+#endif
 ZMK_TRI_STATE(swapper, bindings = <&kt LALT>, <&kp TAB>, <&kt LALT>;
-              ignored-key-positions = <LT2 RT2 RM1 RM2 RM3>;)
+              ignored-key-positions = SWAPPER_IGNORE_POSITIONS;)
 
 // Define mod-morph with a *single* mod trigger for less repetition.
 #define SIMPLE_MORPH(NAME, MOD, BINDING1, BINDING2)                            \
